@@ -53,7 +53,6 @@ export default function PredictPage() {
     }
   };
 
-  // Prepare chart data
   const probData = result
     ? Object.entries(result.all_probabilities)
         .map(([k, v]) => ({
@@ -72,10 +71,10 @@ export default function PredictPage() {
       />
 
       {/* Form */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-5">
         {/* Customer Profile */}
         <Card>
-          <h3 className="font-heading font-semibold text-navy border-l-4 border-teal pl-4 mb-5">
+          <h3 className="font-heading font-semibold text-navy text-sm border-l-3 border-teal pl-3 mb-5">
             Customer Profile
           </h3>
           <div className="space-y-4">
@@ -91,11 +90,7 @@ export default function PredictPage() {
               </div>
             </Field>
             <Field label="Employment Status">
-              <select
-                value={form.Employment_Status}
-                onChange={(e) => set("Employment_Status", e.target.value)}
-                className="input-field"
-              >
+              <select value={form.Employment_Status} onChange={(e) => set("Employment_Status", e.target.value)} className="input-field">
                 {["Employed", "Self-Employed", "Unemployed", "Retired", "Student"].map((o) => (
                   <option key={o}>{o}</option>
                 ))}
@@ -124,7 +119,7 @@ export default function PredictPage() {
 
         {/* Policy Details */}
         <Card>
-          <h3 className="font-heading font-semibold text-navy border-l-4 border-teal pl-4 mb-5">
+          <h3 className="font-heading font-semibold text-navy text-sm border-l-3 border-teal pl-3 mb-5">
             Policy Details
           </h3>
           <div className="space-y-4">
@@ -132,9 +127,9 @@ export default function PredictPage() {
               <button
                 type="button"
                 onClick={() => set("Existing_Policyholder", form.Existing_Policyholder ? 0 : 1)}
-                className={`w-12 h-6 rounded-full relative transition-colors ${form.Existing_Policyholder ? "bg-teal" : "bg-grayLight"}`}
+                className={`w-11 h-6 rounded-full relative transition-colors ${form.Existing_Policyholder ? "bg-teal" : "bg-gray-200"}`}
               >
-                <span className={`absolute top-0.5 w-5 h-5 rounded-full bg-white shadow transition-transform ${form.Existing_Policyholder ? "left-6" : "left-0.5"}`} />
+                <span className={`absolute top-0.5 w-5 h-5 rounded-full bg-white shadow-sm transition-transform ${form.Existing_Policyholder ? "translate-x-5" : "translate-x-0.5"}`} />
               </button>
             </Field>
             <Field label={`Previous Claims: ${form.Previous_Claims_Filed}`}>
@@ -170,7 +165,7 @@ export default function PredictPage() {
       </div>
 
       {/* Advanced Options */}
-      <Card className="mb-6">
+      <Card className="mb-5">
         <button
           onClick={() => setShowAdvanced(!showAdvanced)}
           className="flex items-center gap-2 text-sm font-medium text-grayDark w-full"
@@ -229,9 +224,9 @@ export default function PredictPage() {
               <button
                 type="button"
                 onClick={() => set("Policy_Cancelled_Post_Purchase", form.Policy_Cancelled_Post_Purchase ? 0 : 1)}
-                className={`w-12 h-6 rounded-full relative transition-colors ${form.Policy_Cancelled_Post_Purchase ? "bg-red-500" : "bg-grayLight"}`}
+                className={`w-11 h-6 rounded-full relative transition-colors ${form.Policy_Cancelled_Post_Purchase ? "bg-red-500" : "bg-gray-200"}`}
               >
-                <span className={`absolute top-0.5 w-5 h-5 rounded-full bg-white shadow transition-transform ${form.Policy_Cancelled_Post_Purchase ? "left-6" : "left-0.5"}`} />
+                <span className={`absolute top-0.5 w-5 h-5 rounded-full bg-white shadow-sm transition-transform ${form.Policy_Cancelled_Post_Purchase ? "translate-x-5" : "translate-x-0.5"}`} />
               </button>
             </Field>
           </div>
@@ -242,56 +237,52 @@ export default function PredictPage() {
       <button
         onClick={handlePredict}
         disabled={loading}
-        className="w-full bg-teal hover:bg-teal-dark text-white font-semibold rounded-lg px-6 py-3.5 flex items-center justify-center gap-2 transition-colors disabled:opacity-60 mb-8"
+        className="w-full bg-navy hover:bg-navy-light text-white font-semibold rounded-xl px-6 py-3.5 flex items-center justify-center gap-2 transition-all disabled:opacity-60 mb-8 shadow-sm hover:shadow-md"
       >
         {loading ? (
-          <>
-            <Spinner size={18} /> Analyzing...
-          </>
+          <><Spinner size={18} /> Analyzing...</>
         ) : (
-          <>
-            <Sparkles size={18} /> Predict Insurance Bundle
-          </>
+          <><Sparkles size={18} /> Predict Insurance Bundle</>
         )}
       </button>
 
       {/* Error */}
       {error && (
-        <div className="bg-red-50 border border-red-200 text-red-700 rounded-lg p-4 mb-6 animate-fade-in">
+        <div className="bg-red-50 border border-red-100 text-red-700 rounded-xl p-4 mb-6 animate-fade-in text-sm">
           {error}
         </div>
       )}
 
       {/* Results */}
       {result && (
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 animate-slide-up">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 animate-slide-up">
           {/* Hero Card */}
-          <Card topBorderColor="#C5A44E">
-            <p className="text-xs font-semibold text-gold uppercase tracking-wider mb-3">
+          <Card topBorderColor="#C8102E">
+            <p className="text-[11px] font-semibold text-teal uppercase tracking-widest mb-4">
               Recommended Bundle
             </p>
-            <p className="text-5xl font-heading font-bold text-navy">
+            <p className="text-5xl font-heading font-bold text-navy leading-none">
               {result.predicted_bundle}
             </p>
-            <p className="text-teal font-semibold text-lg mt-1">
+            <p className="text-navy/70 font-medium text-base mt-2">
               {result.bundle_name}
             </p>
-            <div className="mt-5">
-              <div className="flex justify-between text-sm mb-1">
-                <span className="text-grayDark">Confidence</span>
+            <div className="mt-6">
+              <div className="flex justify-between text-xs mb-1.5">
+                <span className="text-grayMid">Confidence</span>
                 <span className="font-semibold text-navy">
                   {Math.round(result.confidence * 100)}%
                 </span>
               </div>
-              <div className="w-full h-3 bg-grayLight rounded-full overflow-hidden">
+              <div className="w-full h-2 bg-gray-100 rounded-full overflow-hidden">
                 <div
                   className="h-full bg-teal rounded-full transition-all duration-700"
                   style={{ width: `${result.confidence * 100}%` }}
                 />
               </div>
             </div>
-            <p className="text-xs text-grayMid mt-4">
-              Inference: {result.inference_time_ms}ms
+            <p className="text-[11px] text-grayMid mt-4">
+              {result.inference_time_ms}ms inference
             </p>
           </Card>
 
@@ -302,17 +293,17 @@ export default function PredictPage() {
             </h3>
             <ResponsiveContainer width="100%" height={280}>
               <BarChart data={probData} layout="vertical" margin={{ left: 0, right: 10 }}>
-                <XAxis type="number" domain={[0, 100]} tickFormatter={(v) => `${v}%`} tick={{ fontSize: 11 }} />
-                <YAxis type="category" dataKey="name" width={130} tick={{ fontSize: 10 }} />
-                <Tooltip formatter={(v) => `${v}%`} />
-                <Bar dataKey="value" radius={[0, 4, 4, 0]}>
+                <XAxis type="number" domain={[0, 100]} tickFormatter={(v) => `${v}%`} tick={{ fontSize: 11, fill: "#9CA3AF" }} axisLine={false} tickLine={false} />
+                <YAxis type="category" dataKey="name" width={130} tick={{ fontSize: 10, fill: "#4B5563" }} axisLine={false} tickLine={false} />
+                <Tooltip formatter={(v) => `${v}%`} cursor={{ fill: "rgba(0,0,0,0.03)" }} />
+                <Bar dataKey="value" radius={[0, 6, 6, 0]}>
                   {probData.map((entry) => (
                     <Cell
                       key={entry.id}
                       fill={
                         entry.id === result.predicted_bundle
-                          ? BUNDLE_COLORS[entry.id] || "#00A09D"
-                          : "#E8ECF1"
+                          ? BUNDLE_COLORS[entry.id] || "#C8102E"
+                          : "#E5E7EB"
                       }
                     />
                   ))}
@@ -327,7 +318,7 @@ export default function PredictPage() {
               Key Factors
             </h3>
             {explanation && (
-              <div className="space-y-2.5">
+              <div className="space-y-3">
                 {explanation.explanation.top_positive_factors.map((f) => (
                   <FactorRow key={f.feature} feature={f.feature} impact={f.impact} positive />
                 ))}
@@ -340,21 +331,21 @@ export default function PredictPage() {
         </div>
       )}
 
-      {/* Inline styles for input fields */}
       <style jsx global>{`
         .input-field {
           width: 100%;
-          border: 1px solid #E8ECF1;
-          border-radius: 0.5rem;
-          padding: 0.625rem 1rem;
-          font-size: 0.875rem;
-          color: #1B2A4A;
+          border: 1px solid #E5E7EB;
+          border-radius: 0.625rem;
+          padding: 0.6rem 0.875rem;
+          font-size: 0.8125rem;
+          color: #1F2937;
+          background: white;
           outline: none;
           transition: box-shadow 0.15s, border-color 0.15s;
         }
         .input-field:focus {
-          box-shadow: 0 0 0 2px rgba(0, 160, 157, 0.3);
-          border-color: transparent;
+          box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.1);
+          border-color: #C8102E;
         }
       `}</style>
     </div>
@@ -364,7 +355,7 @@ export default function PredictPage() {
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <label className="block text-xs font-medium text-grayDark uppercase tracking-wide mb-1.5">
+      <label className="block text-[11px] font-medium text-grayMid uppercase tracking-wider mb-1.5">
         {label}
       </label>
       {children}
@@ -373,27 +364,25 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 }
 
 function FactorRow({ feature, impact, positive }: { feature: string; impact: number; positive: boolean }) {
-  const maxBar = 60;
-  const barW = Math.min(Math.abs(impact) * 200, maxBar);
+  const barW = Math.min(Math.abs(impact) * 200, 60);
   return (
     <div className="flex items-center gap-2 text-xs">
       {positive ? (
-        <TrendingUp size={14} className="text-emerald-500 shrink-0" />
+        <TrendingUp size={13} className="text-emerald-500 shrink-0" />
       ) : (
-        <TrendingDown size={14} className="text-red-500 shrink-0" />
+        <TrendingDown size={13} className="text-red-500 shrink-0" />
       )}
-      <span className="text-grayDark truncate w-36" title={feature}>
+      <span className="text-grayDark truncate w-32" title={feature}>
         {feature}
       </span>
       <div className="flex-1 flex items-center">
         <div
-          className={`h-2 rounded ${positive ? "bg-emerald-400" : "bg-red-400"}`}
+          className={`h-1.5 rounded-full ${positive ? "bg-emerald-400" : "bg-red-400"}`}
           style={{ width: `${barW}%` }}
         />
       </div>
-      <span className={`font-mono text-xs ${positive ? "text-emerald-600" : "text-red-600"}`}>
-        {impact > 0 ? "+" : ""}
-        {impact.toFixed(3)}
+      <span className={`font-mono text-[11px] ${positive ? "text-emerald-600" : "text-red-500"}`}>
+        {impact > 0 ? "+" : ""}{impact.toFixed(3)}
       </span>
     </div>
   );

@@ -20,14 +20,16 @@ export default function AboutPage() {
     <div className="max-w-4xl mx-auto">
       <PageHeader title="About This Project" />
 
-      <Card className="mb-6">
+      <Card className="mb-8">
         <div className="flex items-center gap-3 mb-4">
-          <Shield className="text-teal" size={32} />
+          <div className="w-10 h-10 rounded-xl bg-navy flex items-center justify-center">
+            <Shield className="text-white" size={20} />
+          </div>
           <h2 className="font-heading font-bold text-xl text-navy">
             Insurance Bundle Recommender
           </h2>
         </div>
-        <p className="text-grayDark leading-relaxed">
+        <p className="text-grayDark leading-relaxed text-sm">
           Built for the <strong>DataQuest Hackathon</strong>, this system predicts
           the most suitable insurance coverage bundle for customers based on their
           profile, policy history, and behavioral indicators. It combines an
@@ -39,13 +41,13 @@ export default function AboutPage() {
       </Card>
 
       {/* Tech Stack */}
-      <h3 className="font-heading font-semibold text-navy border-l-4 border-teal pl-4 mb-4">
+      <h3 className="font-heading font-semibold text-navy text-sm border-l-3 border-teal pl-3 mb-4">
         Tech Stack
       </h3>
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
         {techStack.map((t) => (
-          <Card key={t.name} className="text-center hover:shadow-md transition-shadow">
-            <t.icon className="mx-auto text-navy mb-2" size={28} />
+          <Card key={t.name} className="text-center hover:border-gray-200 transition-colors">
+            <t.icon className="mx-auto text-teal mb-2" size={24} />
             <p className="font-heading font-semibold text-navy text-sm">{t.name}</p>
             <p className="text-grayMid text-xs mt-1">{t.desc}</p>
           </Card>
@@ -53,17 +55,14 @@ export default function AboutPage() {
       </div>
 
       {/* Team */}
-      <h3 className="font-heading font-semibold text-navy border-l-4 border-teal pl-4 mb-4">
+      <h3 className="font-heading font-semibold text-navy text-sm border-l-3 border-teal pl-3 mb-4">
         Team
       </h3>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
         {team.map((m) => (
           <Card key={m.name} className="text-center">
-            <div className="w-16 h-16 rounded-full bg-navy mx-auto mb-3 flex items-center justify-center text-white font-heading font-bold text-lg">
-              {m.name
-                .split(" ")
-                .map((w) => w[0])
-                .join("")}
+            <div className="w-14 h-14 rounded-2xl bg-navy mx-auto mb-3 flex items-center justify-center text-white font-heading font-bold text-sm">
+              {m.name.split(" ").map((w) => w[0]).join("")}
             </div>
             <p className="font-semibold text-navy text-sm">{m.name}</p>
             <p className="text-grayMid text-xs">{m.role}</p>
@@ -72,16 +71,16 @@ export default function AboutPage() {
       </div>
 
       {/* Footer */}
-      <div className="text-center py-6 border-t border-grayLight">
+      <div className="text-center py-8 border-t border-gray-100">
         <a
           href="https://github.com/Mindctrll/dataquest"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 bg-navy hover:bg-navy-light text-white font-semibold rounded-lg px-6 py-3 transition-colors"
+          className="inline-flex items-center gap-2 bg-navy hover:bg-navy-light text-white font-semibold rounded-xl px-6 py-3 transition-colors"
         >
           <Github size={18} /> View on GitHub
         </a>
-        <p className="text-gold text-sm mt-4 font-medium">
+        <p className="text-grayMid text-xs mt-4">
           Powered by OLEA Insurance Solutions
         </p>
       </div>

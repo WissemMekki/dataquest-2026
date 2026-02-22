@@ -8,11 +8,12 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        navy: { DEFAULT: "#1B2A4A", light: "#243555", dark: "#111D35" },
-        teal: { DEFAULT: "#00A09D", light: "#33B3B1", dark: "#007A78" },
+        // OLEA brand — dark burgundy/brown + crimson red
+        navy: { DEFAULT: "#3D1F1F", light: "#4E2D2D", dark: "#2A1515" },
+        teal: { DEFAULT: "#C8102E", light: "#D93A4F", dark: "#A00D24" },
         gold: { DEFAULT: "#C5A44E", light: "#D4B96E" },
-        offWhite: "#F7F8FA",
-        grayLight: "#E8ECF1",
+        offWhite: "#FAFAFA",
+        grayLight: "#F0F0F0",
         grayMid: "#9CA3AF",
         grayDark: "#4B5563",
       },

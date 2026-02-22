@@ -55,6 +55,9 @@ class PredictionResponse(BaseModel):
         ..., description="Probability for each bundle class"
     )
     inference_time_ms: float = Field(..., description="Inference time in milliseconds")
+    from_cache: bool = Field(
+        False, description="Whether the prediction response was served from cache"
+    )
 
 
 class BatchPredictionItem(BaseModel):
@@ -102,6 +105,7 @@ class HealthResponse(BaseModel):
     model_loaded: bool
     model_type: str = "XGBoost"
     version: str = "1.0.0"
+    cache_available: bool = False
 
 
 class ModelInfoResponse(BaseModel):
@@ -113,3 +117,14 @@ class ModelInfoResponse(BaseModel):
     model_size_mb: float
     feature_names: list[str]
     bundle_labels: dict[str, str]
+
+
+class MetricsResponse(BaseModel):
+    """Runtime metrics for lightweight monitoring."""
+
+    total_predictions: int
+    cache_hits: int
+    cache_hit_rate: float
+    bundle_distribution: dict[str, int]
+    average_latency_ms: float
+    uptime_seconds: float

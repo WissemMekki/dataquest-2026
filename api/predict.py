@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 from pathlib import Path
 
-from model.config import BUNDLE_LABELS, FEATURE_COLUMNS, CATEGORICAL_FEATURES
+from model.config import BUNDLE_LABELS, CATEGORICAL_FEATURES
 from model.features import build_features
 
 _model_data = None
@@ -20,7 +20,6 @@ def load_model_data():
 
 def get_model_data():
     """Return cached model data, loading if necessary."""
-    global _model_data
     if _model_data is None:
         load_model_data()
     return _model_data

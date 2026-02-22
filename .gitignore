@@ -31,3 +31,5 @@ Thumbs.db
 
 # Model artifacts (large files tracked separately)
 # model/*.joblib  # uncomment if using git-lfs instead
+node_modules/
+.next/

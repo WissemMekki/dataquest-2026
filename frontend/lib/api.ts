@@ -6,6 +6,7 @@ export interface PredictionResponse {
   confidence: number;
   all_probabilities: Record<string, number>;
   inference_time_ms: number;
+  from_cache: boolean;
 }
 
 export interface BatchPredictionItem {
@@ -52,6 +53,16 @@ export interface HealthResponse {
   model_loaded: boolean;
   model_type: string;
   version: string;
+  cache_available: boolean;
+}
+
+export interface MetricsResponse {
+  total_predictions: number;
+  cache_hits: number;
+  cache_hit_rate: number;
+  bundle_distribution: Record<string, number>;
+  average_latency_ms: number;
+  uptime_seconds: number;
 }
 
 export async function predictSingle(data: Record<string, unknown>): Promise<PredictionResponse> {
@@ -93,5 +104,12 @@ export async function getModelInfo(): Promise<ModelInfo> {
 
 export async function healthCheck(): Promise<HealthResponse> {
   const res = await fetch(`${API_URL}/health`);
+  if (!res.ok) throw new Error(`Health check failed: ${res.statusText}`);
+  return res.json();
+}
+
+export async function getMetrics(): Promise<MetricsResponse> {
+  const res = await fetch(`${API_URL}/metrics`);
+  if (!res.ok) throw new Error(`Metrics request failed: ${res.statusText}`);
   return res.json();
 }

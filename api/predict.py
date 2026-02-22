@@ -1,3 +1,4 @@
+import time
 import joblib
 import numpy as np
 import pandas as pd
@@ -9,12 +10,19 @@ from model.features import build_features
 _model_data = None
 
 
+def load_model_data():
+    """Load and cache the model artifacts. Called once at startup."""
+    global _model_data
+    model_path = Path(__file__).resolve().parent.parent / "model" / "model.joblib"
+    _model_data = joblib.load(model_path)
+    return _model_data
+
+
 def get_model_data():
-    """Load and cache the model artifacts."""
+    """Return cached model data, loading if necessary."""
     global _model_data
     if _model_data is None:
-        model_path = Path(__file__).resolve().parent.parent / "model" / "model.joblib"
-        _model_data = joblib.load(model_path)
+        load_model_data()
     return _model_data
 
 
@@ -46,7 +54,9 @@ def preprocess(df: pd.DataFrame) -> pd.DataFrame:
 
     # Drop non-feature columns
     cols_to_drop = (
-        ["User_ID"] + CATEGORICAL_FEATURES + ["Broker_ID", "Employer_ID", "Deductible_Numeric"]
+        ["User_ID"]
+        + CATEGORICAL_FEATURES
+        + ["Broker_ID", "Employer_ID", "Deductible_Numeric"]
     )
     if "Purchased_Coverage_Bundle" in df.columns:
         cols_to_drop.append("Purchased_Coverage_Bundle")
@@ -65,34 +75,61 @@ def preprocess(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def predict_single(data: dict) -> dict:
-    """Predict bundle for a single customer profile."""
+    """Predict bundle for a single customer profile with timing."""
     model_data = get_model_data()
     model = model_data["model"]
 
     df = pd.DataFrame([data])
     user_id = data.get("User_ID")
-    processed = preprocess(df)
 
+    start = time.perf_counter()
+    processed = preprocess(df)
     prediction = int(model.predict(processed)[0])
+    probas = model.predict_proba(processed)[0]
+    elapsed_ms = (time.perf_counter() - start) * 1000
+
     bundle_name = BUNDLE_LABELS.get(prediction, f"Bundle {prediction}")
 
-    result = {
+    return {
+        "predicted_bundle": prediction,
+        "bundle_name": bundle_name,
+        "confidence": round(float(np.max(probas)), 4),
+        "all_probabilities": {
+            str(i): round(float(p), 4) for i, p in enumerate(probas)
+        },
+        "inference_time_ms": round(elapsed_ms, 1),
         "user_id": user_id,
-        "predicted_bundle_id": prediction,
-        "predicted_bundle_name": bundle_name,
     }
 
-    if hasattr(model, "predict_proba"):
-        probas = model.predict_proba(processed)[0]
-        result["confidence"] = float(np.max(probas))
-        result["probabilities"] = {
-            BUNDLE_LABELS.get(i, f"Bundle {i}"): round(float(p), 4)
-            for i, p in enumerate(probas)
-        }
 
-    return result
-
-
-def predict_batch(data_list: list[dict]) -> list[dict]:
+def predict_batch(data_list: list[dict]) -> dict:
     """Predict bundles for multiple customer profiles."""
-    return [predict_single(d) for d in data_list]
+    start = time.perf_counter()
+
+    df = pd.DataFrame(data_list)
+    user_ids = df.get("User_ID")
+
+    model_data = get_model_data()
+    model = model_data["model"]
+
+    processed = preprocess(df)
+    predictions = model.predict(processed)
+    probas = model.predict_proba(processed)
+
+    elapsed_ms = (time.perf_counter() - start) * 1000
+
+    results = []
+    for i, (pred, proba) in enumerate(zip(predictions, probas)):
+        pred_int = int(pred)
+        results.append({
+            "User_ID": str(user_ids.iloc[i]) if user_ids is not None else None,
+            "predicted_bundle": pred_int,
+            "bundle_name": BUNDLE_LABELS.get(pred_int, f"Bundle {pred_int}"),
+            "confidence": round(float(np.max(proba)), 4),
+        })
+
+    return {
+        "predictions": results,
+        "total": len(results),
+        "inference_time_ms": round(elapsed_ms, 1),
+    }

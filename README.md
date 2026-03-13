@@ -1,12 +1,12 @@
 # Insurance Bundle Recommender — DataQuest Hackathon
 
-An end-to-end machine learning system that predicts the most suitable insurance coverage bundle for customers based on their profile, policy history, and behavioral features. Built with a trained XGBoost classifier, served via a FastAPI backend, and presented through an interactive Streamlit dashboard with SHAP-powered explainability.
+An end-to-end machine learning system that predicts the most suitable insurance coverage bundle for customers based on their profile, policy history, and behavioral features. Built with a trained XGBoost classifier, served via a FastAPI backend, and presented through a React/Next.js frontend with SHAP-powered explainability.
 
 ## Architecture
 
 ```mermaid
 graph LR
-    User[Customer Profile] --> Frontend[Streamlit UI]
+    User[Customer Profile] --> Frontend[React Next.js UI]
     Frontend --> API[FastAPI /predict]
     API --> Model[XGBoost Classifier]
     Model --> API
@@ -23,24 +23,55 @@ graph LR
 git clone https://github.com/Mindctrll/dataquest.git
 cd dataquest
 
-# Run with Docker
-docker-compose up --build
+# One-click startup (Docker only)
+run-docker.bat
+
+# One-click startup (Windows)
+run-project.bat
+
+# Run with Docker Compose
+docker compose up --build
 ```
 
 The app will be available at:
-- **Streamlit UI**: http://localhost:8501
+- **Frontend UI**: http://localhost:3000
 - **FastAPI Docs**: http://localhost:8000/docs
+
+## One-Click Startup Script
+
+For contributors pulling the repo on Windows, you can run everything with one command:
+
+```powershell
+.\run-project.bat
+```
+
+Docker-only one-click command:
+
+```powershell
+.\run-docker.bat
+```
+
+What it does:
+- Uses Docker Compose if Docker is available.
+- Falls back to local mode automatically if Docker is not available.
+- In local mode, installs backend and frontend dependencies, then opens two terminals:
+    - API (FastAPI/Uvicorn)
+    - Frontend (Next.js)
+- Local mode requires Python 3.10, 3.11, or 3.12.
 
 ### Without Docker
 
 ```bash
+# Python 3.10, 3.11, or 3.12 recommended
 pip install -r requirements.txt
 
 # Start API
 uvicorn api.main:app --host 0.0.0.0 --port 8000
 
 # Start Frontend (in another terminal)
-streamlit run frontend/app.py
+cd frontend
+npm install
+npm run dev
 ```
 
 ## API Endpoints
@@ -56,7 +87,7 @@ streamlit run frontend/app.py
 
 - **Model**: XGBoost (multi-class classification, 10 bundle types)
 - **Backend**: FastAPI + Uvicorn
-- **Frontend**: Streamlit + Plotly
+- **Frontend**: React + Next.js + TypeScript + Recharts
 - **Explainability**: SHAP (TreeExplainer)
 - **Deployment**: Docker + Docker Compose
 - **CI/CD**: GitHub Actions
@@ -65,7 +96,7 @@ streamlit run frontend/app.py
 
 ```
 ├── api/                  # FastAPI backend
-├── frontend/             # Streamlit dashboard
+├── frontend/             # React/Next.js frontend
 ├── model/                # Trained model + feature engineering
 ├── explainability/       # SHAP visualizations
 ├── reports/              # Technical report
